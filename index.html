@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare a resume with a job description and identify skill gaps.">
+  <title>MatchCV — Resume Match Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/"><span class="brand-mark">M</span> MatchCV</a>
+    <span class="nav-note">A simple, private resume checker</span>
+  </nav>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> CAREER TOOLKIT</div>
+      <h1>Make your next move<br><em>with confidence.</em></h1>
+      <p>Compare your resume with a job description. Find matching skills, spot gaps, and improve your application.</p>
+    </section>
+
+    <section class="workspace">
+      <form id="analyzer-form" class="panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Your resume</h2></div>
+          <span class="file-types">PDF · DOCX · TXT</span>
+        </div>
+        <label class="upload-zone" for="resume">
+          <span class="upload-icon">↑</span>
+          <strong id="file-label">Choose your resume</strong>
+          <span id="file-subtitle">Click to browse · Maximum 5 MB</span>
+          <input id="resume" name="resume" type="file" accept=".pdf,.docx,.txt" required>
+        </label>
+
+        <div class="panel-heading job-heading">
+          <div><span class="step">02</span><h2>Job description</h2></div>
+          <span class="file-types">PASTE TEXT</span>
+        </div>
+        <textarea name="job_description" id="job-description" placeholder="Paste the job description here. Include responsibilities, requirements and skills..." required></textarea>
+        <div class="form-footer">
+          <span class="privacy-note">🔒 Your resume is processed temporarily and is not saved.</span>
+          <button id="analyze-button" type="submit">Analyze match <span>↗</span></button>
+        </div>
+        <p id="error-message" class="error" role="alert"></p>
+      </form>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="results-top">
+          <div><span class="eyebrow">YOUR ANALYSIS</span><h2>Match overview</h2></div>
+          <button id="reset-button" class="text-button" type="button">Start over ↺</button>
+        </div>
+        <div class="score-card">
+          <div class="score-ring" id="score-ring"><div><strong id="score">0%</strong><span>skill match</span></div></div>
+          <div class="score-copy"><h3 id="score-title">Your results are ready</h3><p id="score-message">Based on skills detected in both texts.</p><div class="stats"><span><b id="matched-count">0</b> matched</span><span><b id="missing-count">0</b> to review</span></div></div>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-card"><h3><span class="dot green"></span> Matching skills</h3><div id="matched-skills" class="chips"></div></div>
+          <div class="skill-card"><h3><span class="dot orange"></span> Skills to develop</h3><div id="missing-skills" class="chips"></div></div>
+        </div>
+        <div class="skill-card extra-card"><h3><span class="dot blue"></span> Other skills found in your resume</h3><div id="extra-skills" class="chips"></div></div>
+        <p class="disclaimer">This tool uses keyword matching. It does not assess experience quality, context, seniority, or guarantee interview selection. Review the results and tailor your resume honestly.</p>
+      </section>
+    </section>
+    <footer>Built for better applications. <span>MatchCV · Open source</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
